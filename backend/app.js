@@ -21,7 +21,7 @@ app.use(express.json());
 app.use(
   express.urlencoded({
     extended: true,
-  })
+  }),
 );
 
 const dbPath = path.join(__dirname, "database.db");
@@ -197,6 +197,34 @@ app.post("/login", async (request, response) => {
     } else {
       response.status(400);
       response.send({ message: "Invalid password!" });
+    }
+  }
+});
+
+// reset password api (frontend)
+app.put("/reset-password", async (request, response) => {
+  const { email, password } = request.body;
+  const hashedPassword = await bcrypt.hash(password, 10);
+  const checkUserQuery = `SELECT * FROM users WHERE email = '${email}';`;
+  const dbUser = await db.get(checkUserQuery);
+
+  if (dbUser === undefined) {
+    response.status(400);
+    response.send({ message: "User not found!" });
+  } else {
+    const isPasswordUsedAlready = await bcrypt.compare(
+      password,
+      dbUser.password,
+    );
+    if (isPasswordUsedAlready) {
+      response.status(400);
+      response.send({
+        message: "New password cannot be same as old password!",
+      });
+    } else {
+      const updatePasswordQuery = `UPDATE users SET password = '${hashedPassword}' WHERE email = '${email}';`;
+      await db.run(updatePasswordQuery);
+      response.send({ message: "Password reset successfully!" });
     }
   }
 });
@@ -411,7 +439,7 @@ app.post(
             address.phone,
             "Food Processing",
             amount,
-          ]
+          ],
         );
 
         for (const item of items) {
@@ -425,7 +453,7 @@ app.post(
               item.price,
               item.quantity,
               item.image,
-            ]
+            ],
           );
         }
 
@@ -445,7 +473,7 @@ app.post(
       console.error(err.response?.data || err.message);
       response.status(500).json({ error: "failed_to_verify" });
     }
-  }
+  },
 );
 
 app.post("/myorders", authMiddleware, async (request, response) => {
@@ -522,7 +550,7 @@ app.post("/myorders", authMiddleware, async (request, response) => {
 
     // Convert map to array and ensure latest order appears first
     const finalOrders = Object.values(ordersMap).sort(
-      (a, b) => new Date(b.ordered_date) - new Date(a.ordered_date)
+      (a, b) => new Date(b.ordered_date) - new Date(a.ordered_date),
     );
 
     return response.json(finalOrders);
@@ -604,7 +632,7 @@ app.get("/orderslist", async (request, response) => {
 
     // Convert map to array and ensure latest order appears first
     const finalOrders = Object.values(ordersMap).sort(
-      (a, b) => new Date(b.ordered_date) - new Date(a.ordered_date)
+      (a, b) => new Date(b.ordered_date) - new Date(a.ordered_date),
     );
 
     return response.json(finalOrders);

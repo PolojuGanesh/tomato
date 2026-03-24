@@ -25,43 +25,50 @@ const Login = (props) => {
     setData((data) => ({ ...data, [name]: value }));
   };
 
+  let method = "POST";
+
   const formDataHandler = async (event) => {
     event.preventDefault();
     let url = `${apiUrl}`;
 
     if (formCurrentState === "Login") {
       url += "/login";
-    } else {
+    } else if (formCurrentState === "Sign Up") {
       url += "/register";
+    } else if (formCurrentState === "Reset Password") {
+      url += "/reset-password";
+      method = "PUT";
     }
 
     const options = {
-      method: "POST",
+      method,
       body: JSON.stringify(data),
       headers: { "Content-Type": "application/json" },
     };
 
     const response = await fetch(url, options);
+    const responseData = await response.json();
 
     if (response.ok) {
-      const responseData = await response.json();
-
+      toast.success(`${responseData.message}`);
       setData({
         username: "",
         email: "",
         password: "",
       });
-      setShowLogin(false);
-      toast.success(`${responseData.message}`);
-      Cookies.setItem("jwt_token", responseData.jwtToken, { expires: 7 });
-      Cookies.setItem(
-        "user_details",
-        JSON.stringify(responseData.userDetails),
-        { expires: 7 }
-      );
-      setJwtToken(responseData.jwtToken);
+      if (formCurrentState !== "Reset Password") {
+        setShowLogin(false);
+        Cookies.setItem("jwt_token", responseData.jwtToken, { expires: 7 });
+        Cookies.setItem(
+          "user_details",
+          JSON.stringify(responseData.userDetails),
+          { expires: 7 },
+        );
+        setJwtToken(responseData.jwtToken);
+      } else {
+        setFormCurrentState("Login");
+      }
     } else {
-      const responseData = await response.json();
       toast.error(`${responseData.message}`);
     }
   };
@@ -78,9 +85,7 @@ const Login = (props) => {
           />
         </div>
         <div className="form-input-fields-container">
-          {formCurrentState === "Login" ? (
-            <></>
-          ) : (
+          {formCurrentState === "Sign Up" && (
             <input
               type="text"
               required
@@ -101,6 +106,8 @@ const Login = (props) => {
           <input
             type="password"
             required
+            pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*]).{7,}"
+            title="Min 7 chars (A-Z, a-z, special char)."
             placeholder="Password"
             name="password"
             onChange={onChangeHandler}
@@ -108,19 +115,33 @@ const Login = (props) => {
           />
         </div>
         <button type="submit">
-          {formCurrentState === "Sign Up" ? "Create Account" : "Login"}
+          {formCurrentState === "Login"
+            ? "Login"
+            : formCurrentState === "Sign Up"
+              ? "Create Account"
+              : "Reset Password"}
         </button>
-        <div className="login-checkbox-and-conditions-container">
-          <input type="checkbox" required />
-          <p>By continuing, I agree to the terms of use & privacy policy.</p>
-        </div>
+        {formCurrentState === "Sign Up" && (
+          <div className="login-checkbox-and-conditions-container">
+            <input type="checkbox" required />
+            <p>By continuing, I agree to the terms of use & privacy policy.</p>
+          </div>
+        )}
         {formCurrentState === "Login" ? (
-          <p>
-            Create a new account?{" "}
-            <span onClick={() => setFormCurrentState("Sign Up")}>
-              Click here
-            </span>
-          </p>
+          <div className="reset-and-new-password-container">
+            <p>
+              Reset password?{" "}
+              <span onClick={() => setFormCurrentState("Reset Password")}>
+                Click here
+              </span>
+            </p>
+            <p>
+              Create a new account?{" "}
+              <span onClick={() => setFormCurrentState("Sign Up")}>
+                Click here
+              </span>
+            </p>
+          </div>
         ) : (
           <p>
             Already have an account?{" "}

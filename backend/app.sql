@@ -102,3 +102,5 @@
 --   quantity INTEGER,
 --   image TEXT
 -- );
+
+-- DELETE FROM users;

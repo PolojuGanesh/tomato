@@ -76,3 +76,9 @@
   color: tomato;
   font-weight: 500;
 }
+
+.reset-and-new-password-container {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
