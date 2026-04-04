@@ -84,7 +84,6 @@ const StoreContextProvider = (props) => {
         product_id: itemId,
       };
 
-      console.log(itemDetails);
       const url = `${apiUrl}/removecartitem`; // api to remove item from cart
       const options = {
         method: "PUT",
@@ -97,8 +96,11 @@ const StoreContextProvider = (props) => {
 
       const response = await fetch(url, options);
       const removeFromCartResponse = await response.json();
+      const removedItem = food_list.find(
+        (item) => item._id === parseInt(itemId),
+      );
       if (response.ok) {
-        toast.success(`${foodItem.name} ${removeFromCartResponse.message}`);
+        toast.success(`${removedItem.name} ${removeFromCartResponse.message}`);
       } else {
         toast.error(removeFromCartResponse.message);
       }

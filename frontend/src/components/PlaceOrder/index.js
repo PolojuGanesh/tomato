@@ -93,7 +93,7 @@ const PlaceOrder = () => {
           user_id: parsedUserData.userid,
           status: "Food Processing",
         },
-        { headers: { Authorization: `Bearer ${jwtToken}` } }
+        { headers: { Authorization: `Bearer ${jwtToken}` } },
       );
 
       if (!orderRes.data.payment_session_id) {
@@ -141,7 +141,7 @@ const PlaceOrder = () => {
               "Content-Type": "application/json",
               Authorization: `Bearer ${jwtToken}`,
             },
-          }
+          },
         );
 
         if (verifyResp.data.ok) {

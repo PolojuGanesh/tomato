@@ -12,8 +12,8 @@ POST http://localhost:4000/login
 Content-Type: application/json
 
 {
-    "email": "roman@gmail.com",
-    "password": "Roman@2025"
+    "email": "test@gmail.com",
+    "password": "Test@123"
 }
 ###
 
@@ -124,10 +124,10 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InJvbWFuQ
 
 POST http://localhost:4000/myorders
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InJvbWFuQGdtYWlsLmNvbSIsImlhdCI6MTc1ODYyNTU5NH0.uHPlrosNT42CfsslOz58flUCvDE3rActoTL5vVbh48M
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3RAZ21haWwuY29tIiwiaWF0IjoxNzc1MzE4MTIxfQ.iV8NopARnlFIiIlb_fOPQTuBYAKRmVbIVwzO65oUAzM
 
 {
-    "user_id": 27
+    "user_id": 28
 }
 ### 
 

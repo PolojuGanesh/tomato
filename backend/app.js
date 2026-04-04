@@ -476,6 +476,7 @@ app.post(
   },
 );
 
+// get my orders api (frontend)
 app.post("/myorders", authMiddleware, async (request, response) => {
   try {
     const { user_id } = request.body;
@@ -553,7 +554,12 @@ app.post("/myorders", authMiddleware, async (request, response) => {
       (a, b) => new Date(b.ordered_date) - new Date(a.ordered_date),
     );
 
-    return response.json(finalOrders);
+    const filteredResponseData = finalOrders.map((eachItem) => ({
+      ...eachItem,
+      items: eachItem.items.filter((item) => item.quantity > 0),
+    }));
+
+    return response.json(filteredResponseData);
   } catch (error) {
     console.error(error);
     return response.status(500).json({ message: "Error fetching orders" });
@@ -635,7 +641,12 @@ app.get("/orderslist", async (request, response) => {
       (a, b) => new Date(b.ordered_date) - new Date(a.ordered_date),
     );
 
-    return response.json(finalOrders);
+    const filteredResponseData = finalOrders.map((eachItem) => ({
+      ...eachItem,
+      items: eachItem.items.filter((item) => item.quantity > 0),
+    }));
+
+    return response.json(filteredResponseData);
   } catch (error) {
     console.log(error);
     response.json({ message: error });
