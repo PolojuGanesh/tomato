@@ -10,14 +10,18 @@ const FoodDisplay = ({ menuCategory }) => {
   const { food_list, userSearch, setUserSearch, showSpinner } =
     useContext(StoreContext);
 
+  const getUserInputSearch = (event) => {
+    setUserSearch(event.target.value);
+  };
+
   return (
     <div className="food-display-container">
       <div className="heading-and-search-container">
         <h2 className="food-display-main-heading">Top dishes near you</h2>
         <div className="item-search-input-container">
           <input
+            onChange={getUserInputSearch}
             value={userSearch}
-            onChange={(event) => setUserSearch(event.target.value)}
             type="text"
             placeholder="Search menu items..."
           />

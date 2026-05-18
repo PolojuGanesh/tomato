@@ -152,7 +152,12 @@ const StoreContextProvider = (props) => {
   }, [jwtToken, userData]);
 
   useEffect(() => {
-    getFoodListHandler();
+    const timerId = setTimeout(() => {
+      getFoodListHandler();
+    }, 300);
+
+    return () => clearTimeout(timerId);
+    // getFoodListHandler();
     // eslint-disable-next-line
   }, [userSearch]);
 
