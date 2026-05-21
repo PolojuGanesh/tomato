@@ -1,9 +1,7 @@
 import React, { useContext, useState } from "react";
 import Cookies from "js-cookies";
 import { toast } from "react-toastify";
-
 import { assets } from "../../assets/frontend_assets/assets";
-
 import { StoreContext } from "../context/StoreContext";
 
 import "./index.css";

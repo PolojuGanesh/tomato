@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import ExploreMenu from "../ExploreMenu";
 import FoodDisplay from "../FoodDisplay";
 import { assets } from "../../assets/frontend_assets/assets";
+import Snowfall from "react-snowfall";
 
 import "./index.css";
 
@@ -12,6 +13,7 @@ const Home = () => {
   return (
     <>
       <div className="home-main-container">
+        <Snowfall snowflakeCount={100} />
         <div className="home-banner-container">
           <h2 className="home-banner-main-heading">
             Order your favourite food hereYour Favorite Food, Just a Tap Away

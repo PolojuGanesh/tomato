@@ -6,8 +6,13 @@ import { StoreContext } from "../context/StoreContext";
 import "./index.css";
 
 const Cart = () => {
-  const { food_list, cartItems, removeFromCart, getSubTotalAmount, apiUrl } =
-    useContext(StoreContext);
+  const {
+    cartItems,
+    removeFromCart,
+    getSubTotalAmount,
+    apiUrl,
+    allFoodItems,
+  } = useContext(StoreContext);
 
   const navigate = useNavigate();
 
@@ -33,7 +38,7 @@ const Cart = () => {
         </div>
         <br />
         <hr />
-        {food_list.map((eachItem) => {
+        {allFoodItems.map((eachItem) => {
           if (cartItems[eachItem._id]) {
             return (
               <div key={eachItem._id}>

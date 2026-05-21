@@ -6,6 +6,7 @@ export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
   const [cartItems, setCartItems] = useState({});
+  const [allFoodItems, setAllFoodItems] = useState([]);
   const [food_list, setFoodList] = useState([]);
   const [jwtToken, setJwtToken] = useState(Cookies.getItem("jwt_token"));
   const [userSearch, setUserSearch] = useState("");
@@ -33,6 +34,10 @@ const StoreContextProvider = (props) => {
     if (response.ok) {
       setShowSpinner(false);
       setFoodList(responseData);
+
+      if (userSearch === "") {
+        setAllFoodItems(responseData);
+      }
     } else {
     }
   };
@@ -96,7 +101,7 @@ const StoreContextProvider = (props) => {
 
       const response = await fetch(url, options);
       const removeFromCartResponse = await response.json();
-      const removedItem = food_list.find(
+      const removedItem = allFoodItems.find(
         (item) => item._id === parseInt(itemId),
       );
       if (response.ok) {
@@ -112,10 +117,12 @@ const StoreContextProvider = (props) => {
 
     for (const item in cartItems) {
       if (cartItems[item] > 0) {
-        const itemInfo = food_list.find(
+        const itemInfo = allFoodItems.find(
           (eachItem) => eachItem._id === parseInt(item),
         );
-        totalAmount += itemInfo.price * cartItems[item];
+        if (itemInfo) {
+          totalAmount += itemInfo.price * cartItems[item];
+        }
       }
     }
 
@@ -174,6 +181,7 @@ const StoreContextProvider = (props) => {
     setUserSearch,
     apiUrl,
     showSpinner,
+    allFoodItems,
   };
 
   return (
