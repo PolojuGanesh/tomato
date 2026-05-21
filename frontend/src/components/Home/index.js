@@ -13,7 +13,11 @@ const Home = () => {
   return (
     <>
       <div className="home-main-container">
-        <Snowfall snowflakeCount={100} />
+        {window.innerWidth >= 768 ? (
+          <Snowfall snowflakeCount={100} />
+        ) : (
+          <Snowfall snowflakeCount={50} speed={[0.2, 1]} wind={[-0.2, 0.5]} />
+        )}
         <div className="home-banner-container">
           <h2 className="home-banner-main-heading">
             Order your favourite food hereYour Favorite Food, Just a Tap Away
