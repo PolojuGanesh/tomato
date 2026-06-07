@@ -101,18 +101,20 @@ app.post("/add-product", upload.single("image"), async (request, response) => {
     description: request.body.description,
     category: request.body.category,
     price: request.body.price,
+    ingredients: request.body.ingredients,
   };
   const addProductQuery = `
   INSERT INTO products 
-  (image, name, description, category, price)
+  (image, name, description, category, price, ingredients)
   VALUES 
-  (?, ?, ?, ?, ?);`;
+  (?, ?, ?, ?, ?, ?);`;
   await db.run(addProductQuery, [
     productData.image,
     productData.name,
     productData.description,
     productData.category,
     productData.price,
+    productData.ingredients,
   ]);
   response.send({ message: `${request.body.name} added successfully!` });
 });

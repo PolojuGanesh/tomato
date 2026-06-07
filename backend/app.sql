@@ -104,3 +104,12 @@
 -- );
 
 -- DELETE FROM users;
+
+-- ALTER TABLE products
+-- ADD COLUMN ingredients TEXT;
+
+-- UPDATE products
+-- SET ingredients = 'Noodles, water, salt, oil'
+-- WHERE _id = 49;
+
+-- SELECT * FROM products;

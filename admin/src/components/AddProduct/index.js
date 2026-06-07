@@ -10,6 +10,7 @@ const AddProduct = ({ apiUrl }) => {
   const [productData, setProductData] = useState({
     name: "",
     description: "",
+    ingredients: "",
     price: "",
     category: "Salad",
   });
@@ -25,6 +26,7 @@ const AddProduct = ({ apiUrl }) => {
     const formData = new FormData();
     formData.append("name", productData.name);
     formData.append("description", productData.description);
+    formData.append("ingredients", productData.ingredients);
     formData.append("price", Number(productData.price));
     formData.append("category", productData.category);
     formData.append("image", image);
@@ -42,6 +44,7 @@ const AddProduct = ({ apiUrl }) => {
       setProductData({
         name: "",
         description: "",
+        ingredients: "",
         price: "",
         category: "Salad",
       });
@@ -90,8 +93,19 @@ const AddProduct = ({ apiUrl }) => {
             onChange={onChangeHandler}
             value={productData.description}
             name="description"
-            rows="6"
-            placeholder="Write content here"
+            rows="3"
+            placeholder="Write description here"
+            required
+          ></textarea>
+        </div>
+        <div className="admin-add-product-description-container admin-add-product-form-container">
+          <p>Product ingredients</p>
+          <textarea
+            onChange={onChangeHandler}
+            value={productData.ingredients}
+            name="ingredients"
+            rows="3"
+            placeholder="Write ingredients here"
             required
           ></textarea>
         </div>
