@@ -74,9 +74,18 @@ const FoodItems = (props) => {
               </div>
             </div>
             <div className="modal-food-description-container">
-              <p className="modal-food-description">{description}</p>
-              <p className="food-item-ingredients-heading">
-                Ingredients: <br />
+              <p>
+                <span className="food-item-ingredients-heading">
+                  Description:
+                </span>{" "}
+                <br />
+                <span className="food-item-ingredients">{description}</span>
+              </p>
+              <p>
+                <span className="food-item-ingredients-heading">
+                  Ingredients:
+                </span>{" "}
+                <br />
                 <span className="food-item-ingredients">{ingredients}</span>
               </p>
             </div>

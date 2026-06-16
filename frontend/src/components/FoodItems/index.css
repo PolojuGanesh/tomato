@@ -79,7 +79,6 @@
 
 .dish-modal {
   padding: 0px;
-  width: 30%;
   border-radius: 15px;
 }
 
@@ -128,24 +127,19 @@
 
 .food-item-ingredients-heading {
   color: #000000;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 500;
+  text-decoration: underline;
 }
 
 .food-item-ingredients {
   color: #676767;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
 }
 
-.modal-food-description {
-  color: #676767;
-  font-size: 12px;
-  font-weight: 400;
-}
-
-@media (max-width: 767px) {
+@media (min-width: 768px) {
   .dish-modal {
-    width: 90%;
+    width: 35%;
   }
 }

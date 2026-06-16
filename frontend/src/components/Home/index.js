@@ -4,11 +4,16 @@ import ExploreMenu from "../ExploreMenu";
 import FoodDisplay from "../FoodDisplay";
 import { assets } from "../../assets/frontend_assets/assets";
 import Snowfall from "react-snowfall";
+import { Modal } from "react-responsive-modal";
 
 import "./index.css";
 
 const Home = () => {
   const [menuCategory, setMenuCategory] = useState("allCategories");
+  const [viewMenu, setViewMenu] = useState(false);
+
+  const onOpenMenuHandler = () => setViewMenu(true);
+  const onCloseMenuHandler = () => setViewMenu(false);
 
   return (
     <>
@@ -27,9 +32,17 @@ const Home = () => {
             local favorites to international delights, get the meals you love
             delivered straight to you—fast, fresh, and exactly how you want it.
           </p>
-          <button type="button" className="home-view-menu-button">
+          <button
+            type="button"
+            className="home-view-menu-button"
+            onClick={onOpenMenuHandler}
+          >
             View Menu
           </button>
+          <Modal open={viewMenu} onClose={onCloseMenuHandler} center>
+            <p>Our Menu</p>
+            <p>Updated soon!</p>
+          </Modal>
         </div>
       </div>
       <ExploreMenu
