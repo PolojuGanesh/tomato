@@ -1,18 +1,33 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 
 import ExploreMenu from "../ExploreMenu";
 import FoodDisplay from "../FoodDisplay";
 import { assets } from "../../assets/frontend_assets/assets";
+import { StoreContext } from "../context/StoreContext";
 import Snowfall from "react-snowfall";
 import { Modal } from "react-responsive-modal";
 
 import "./index.css";
 
 const Home = () => {
+  const { food_list, apiUrl } = useContext(StoreContext);
+
   const [menuCategory, setMenuCategory] = useState("allCategories");
   const [viewMenu, setViewMenu] = useState(false);
+  const [menuItems, setMenuItems] = useState({});
 
-  const onOpenMenuHandler = () => setViewMenu(true);
+  const onOpenMenuHandler = () => {
+    setViewMenu(true);
+    let filteredMenuItems = {};
+    for (let eachMenuItem of food_list) {
+      if (filteredMenuItems[eachMenuItem.category]) {
+        filteredMenuItems[eachMenuItem.category].push(eachMenuItem);
+      } else {
+        filteredMenuItems[eachMenuItem.category] = [eachMenuItem];
+      }
+    }
+    setMenuItems(filteredMenuItems);
+  };
   const onCloseMenuHandler = () => setViewMenu(false);
 
   return (
@@ -39,9 +54,57 @@ const Home = () => {
           >
             View Menu
           </button>
-          <Modal open={viewMenu} onClose={onCloseMenuHandler} center>
-            <p>Our Menu</p>
-            <p>Updated soon!</p>
+          <Modal
+            classNames={{ modal: "menu-modal" }}
+            open={viewMenu}
+            onClose={onCloseMenuHandler}
+            center
+          >
+            <div className="modal-our-menu-image-container">
+              <img
+                src={assets.our_menu}
+                alt="Our Menu"
+                className="modal-our-menu-image"
+              />
+            </div>
+            <div className="home-modal-menu-container">
+              {Object.keys(menuItems).map((eachMenuCategory) => (
+                <div key={eachMenuCategory}>
+                  <h4 className="modal-menu-category-heading">
+                    {eachMenuCategory}
+                  </h4>
+                  {menuItems[eachMenuCategory].map((eachMenuItem) => (
+                    <div
+                      className="modal-menu-item-container"
+                      key={eachMenuItem._id}
+                    >
+                      <div className="modal-menu-img-desc-container">
+                        <div className="modal-menu-img-container">
+                          <img
+                            src={`${apiUrl}/images/${eachMenuItem.image}`}
+                            alt={eachMenuItem.name}
+                            className="modal-menu-img"
+                          />
+                        </div>
+                        <div className="modal-menu-desc-container">
+                          <p className="modal-menu-item-name">
+                            {eachMenuItem.name}
+                          </p>
+                          <p className="modal-menu-item-description">
+                            {eachMenuItem.description}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="modal-menu-price-container">
+                        <p className="modal-menu-item-price">
+                          ₹{eachMenuItem.price}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </Modal>
         </div>
       </div>
