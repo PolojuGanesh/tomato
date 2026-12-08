@@ -6,11 +6,12 @@ import { assets } from "../../assets/frontend_assets/assets";
 import { StoreContext } from "../context/StoreContext";
 import Snowfall from "react-snowfall";
 import { Modal } from "react-responsive-modal";
+import { TailSpin } from "react-loader-spinner";
 
 import "./index.css";
 
 const Home = () => {
-  const { food_list, apiUrl } = useContext(StoreContext);
+  const { food_list, apiUrl, showSpinner } = useContext(StoreContext);
 
   const [menuCategory, setMenuCategory] = useState("allCategories");
   const [viewMenu, setViewMenu] = useState(false);
@@ -67,44 +68,59 @@ const Home = () => {
                 className="modal-our-menu-image"
               />
             </div>
-            <div className="home-modal-menu-container">
-              {Object.keys(menuItems).map((eachMenuCategory) => (
-                <div key={eachMenuCategory}>
-                  <h4 className="modal-menu-category-heading">
-                    {eachMenuCategory}
-                  </h4>
-                  {menuItems[eachMenuCategory].map((eachMenuItem) => (
-                    <div
-                      className="modal-menu-item-container"
-                      key={eachMenuItem._id}
-                    >
-                      <div className="modal-menu-img-desc-container">
-                        <div className="modal-menu-img-container">
-                          <img
-                            src={`${apiUrl}/images/${eachMenuItem.image}`}
-                            alt={eachMenuItem.name}
-                            className="modal-menu-img"
-                          />
+            {showSpinner ? (
+              <div className="spinner-container">
+                <TailSpin
+                  visible={true}
+                  height="50"
+                  width="50"
+                  color="tomato"
+                  ariaLabel="tail-spin-loading"
+                  radius="1"
+                  wrapperStyle={{}}
+                  wrapperClass=""
+                />
+              </div>
+            ) : (
+              <div className="home-modal-menu-container">
+                {Object.keys(menuItems).map((eachMenuCategory) => (
+                  <div key={eachMenuCategory}>
+                    <h4 className="modal-menu-category-heading">
+                      {eachMenuCategory}
+                    </h4>
+                    {menuItems[eachMenuCategory].map((eachMenuItem) => (
+                      <div
+                        className="modal-menu-item-container"
+                        key={eachMenuItem._id}
+                      >
+                        <div className="modal-menu-img-desc-container">
+                          <div className="modal-menu-img-container">
+                            <img
+                              src={`${apiUrl}/images/${eachMenuItem.image}`}
+                              alt={eachMenuItem.name}
+                              className="modal-menu-img"
+                            />
+                          </div>
+                          <div className="modal-menu-desc-container">
+                            <p className="modal-menu-item-name">
+                              {eachMenuItem.name}
+                            </p>
+                            <p className="modal-menu-item-description">
+                              {eachMenuItem.description}
+                            </p>
+                          </div>
                         </div>
-                        <div className="modal-menu-desc-container">
-                          <p className="modal-menu-item-name">
-                            {eachMenuItem.name}
-                          </p>
-                          <p className="modal-menu-item-description">
-                            {eachMenuItem.description}
+                        <div className="modal-menu-price-container">
+                          <p className="modal-menu-item-price">
+                            ₹{eachMenuItem.price}
                           </p>
                         </div>
                       </div>
-                      <div className="modal-menu-price-container">
-                        <p className="modal-menu-item-price">
-                          ₹{eachMenuItem.price}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
           </Modal>
         </div>
       </div>

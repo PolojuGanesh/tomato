@@ -10,20 +10,26 @@ const Footer = () => {
           <img src={assets.logo} alt="" className="footer-logo" />
           <h3 className="footer-para">Follow us</h3>
           <div className="footer-social-icons-container">
-            <img
-              className="footer-social-icons"
-              src={assets.linkedin_icon}
-              alt=""
-            />
+            <a
+              href="https://www.linkedin.com/in/ganeshpoloju07/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                className="footer-social-icons"
+                src={assets.linkedin_icon}
+                alt="linkedin"
+              />
+            </a>
             <img
               className="footer-social-icons"
               src={assets.facebook_icon}
-              alt=""
+              alt="facebook"
             />
             <img
               className="footer-social-icons"
               src={assets.twitter_icon}
-              alt=""
+              alt="twitter"
             />
           </div>
         </div>
@@ -39,14 +45,14 @@ const Footer = () => {
         <div className="footer-right-content">
           <h2 className="get-in-touch-footer-heading">GET IN TOUCH</h2>
           <ul className="ul-right-container">
-            <li className="each-right-footer-list">+1-0000-9999-7777</li>
+            <li className="each-right-footer-list">+91 7777777777</li>
             <li className="each-right-footer-list">contact@tomato.com</li>
           </ul>
         </div>
       </div>
       <hr className="break-line" />
       <p className="copy-right-para">
-        Copyright 2025 © Tomato.com All Rights Reserved.
+        {`Copyright ${new Date().getFullYear()} © Tomato.com All Rights Reserved.`}
       </p>
     </div>
   );
